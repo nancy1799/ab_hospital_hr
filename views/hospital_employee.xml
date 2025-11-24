@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+       <!-- Tree View -->
+       <record id="hospital_employee_view_tree" model="ir.ui.view">
+           <field name="name">hospital_employee_view_tree</field>
+           <field name="model">hospital_employee</field>
+           <field name="arch" type="xml">
+               <tree string="Hospital Employee" multi_edit="1">
+                   <field name="name"/>
+                   <field name="employee_code"/>
+                   <field name="job_title"/>
+                   <field name="employee_type"/>
+                   <field name="department_id"/>
+                   <field name="specialization" attrs="{'invisible': [('employee_type','!=','doctor')]}"/>
+                   <field name="email" attrs="{'invisible': [('employee_type','!=','doctor')]}"/>
+                   <field name="phone" attrs="{'invisible': [('employee_type','!=','doctor')]}"/>
+                   <field name="join_date" attrs="{'invisible': [('employee_type','!=','doctor')]}"/>
+                   <field name="years_of_experience" attrs="{'invisible': [('employee_type','!=','doctor')]}"/>
+                   <field name="state" attrs="{'invisible': [('employee_type','!=','doctor')]}"/>
+                   <field name="hire_date"/>
+                   <field name="salary"/>
+                   <field name="active"/>
+               </tree>
+           </field>
+       </record>
+
+       <!-- Form View -->
+       <record id="hospital_employee_view_form" model="ir.ui.view">
+           <field name="name">hospital_employee_view_form</field>
+           <field name="model">hospital_employee</field>
+           <field name="arch" type="xml">
+               <form string="Hospital Employee">
+
+                   <sheet>
+                       <group>
+                           <field name="name"/>
+                           <field name="employee_code" readonly="1"/>
+                           <field name="job_title"/>
+                           <field name="employee_type"/>
+                           <field name="department_id"/>
+                           <field name="hire_date"/>
+                           <field name="salary"/>
+                           <field name="active"/>
+                       </group>
+
+                       <group string="Doctor Information" attrs="{'invisible': [('employee_type','!=','doctor')]}">
+                           <field name="specialization"/>
+                           <field name="email"/>
+                           <field name="phone"/>
+                           <field name="join_date"/>
+                           <field name="years_of_experience" readonly="1"/>
+                           <field name="state"/>
+                       </group>
+                   </sheet>
+               </form>
+           </field>
+       </record>
+
+       <!-- Search View -->
+       <record id="hospital_employee_view_search" model="ir.ui.view">
+           <field name="name">hospital_employee_view_search</field>
+           <field name="model">hospital_employee</field>
+           <field name="arch" type="xml">
+               <search string="Search Employees">
+                   <field name="name"/>
+                   <field name="employee_code"/>
+                   <field name="job_title"/>
+                   <field name="employee_type"/>
+                   <field name="department_id"/>
+                   <field name="specialization"/>
+                   <field name="email"/>
+                   <field name="phone"/>
+                   <field name="join_date"/>
+                   <field name="state"/>
+                   <field name="salary"/>
+                   <field name="active"/>
+               </search>
+           </field>
+       </record>
+
+       <!-- Pivot View -->
+       <record id="hospital_employee_view_pivot" model="ir.ui.view">
+           <field name="name">hospital_employee_view_pivot</field>
+           <field name="model">hospital_employee</field>
+           <field name="arch" type="xml">
+               <pivot string="Employee Analysis">
+                   <field name="department_id" type="row"/>
+                   <field name="employee_type" type="col"/>
+                   <field name="salary" type="measure"/>
+               </pivot>
+           </field>
+       </record>
+
+       <!-- Action -->
+       <record id="hospital_employee_action" model="ir.actions.act_window">
+           <field name="name">Hospital Employees</field>
+           <field name="type">ir.actions.act_window</field>
+           <field name="res_model">hospital_employee</field>
+           <field name="view_mode">tree,form,pivot</field>
+       </record>
+
+       <!-- Menu -->
+       <menuitem id="hospital_employee_menu"
+                 name="Employees"
+                 parent="menu_hospital_hr_root"
+                 action="hospital_employee_action"
+                 sequence="10"/>
+
+    </data>
+</odoo>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+
+        <!-- Sequence for Department Code -->
+        <record id="seq_hospital_department_code" model="ir.sequence">
+            <field name="name">Hospital Department Code</field>
+            <field name="code">hospital.department.code</field>
+            <field name="prefix">DEP</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+
+        <!-- Sequence for Employee Code -->
+        <record id="seq_hospital_employee_code" model="ir.sequence">
+            <field name="name">Hospital Employee Code</field>
+            <field name="code">hospital.employee.code</field>
+            <field name="prefix">EMP</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+
+
+    </data>
+</odoo>

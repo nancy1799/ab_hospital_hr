@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- === Tree View === -->
+        <record id="hospital_department_view_tree" model="ir.ui.view">
+            <field name="name">hospital_department_view_tree</field>
+            <field name="model">hospital_department</field>
+            <field name="arch" type="xml">
+                <tree string="Hospital Departments" multi_edit="1">
+                    <field name="name" optional="show"/>
+                    <field name="code" optional="show"/>
+                    <field name="type" optional="show"/>
+                    <field name="manager_id" optional="show"/>
+                    <field name="doctor_count" optional="show"/>
+                    <field name="mod_name" optional="show"/>
+                    <field name="active" optional="show"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- === Form View === -->
+        <record id="hospital_department_view_form" model="ir.ui.view">
+            <field name="name">hospital_department_view_form</field>
+            <field name="model">hospital_department</field>
+            <field name="arch" type="xml">
+                <form string="Hospital Department">
+                    <header>
+                        <button name="action_toggle_active"
+                                type="object"
+                                string="Toggle Active"
+                                class="btn-primary"/>
+                        <button name="action_open_doctors"
+                                type="object"
+                                string="View doctors"
+                                class="btn-dark"/>
+                    </header>
+
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="code" readonly="1"/>
+                            <field name="type"/>
+                            <field name="manager_id" domain="[('employee_type','=','doctor'),('department_id','=',id)]"/>
+                            <field name="doctor_count" readonly="1"/>
+                            <field name="mod_name" readonly="1"/>
+                            <field name="active"/>
+                        </group>
+
+                        <notebook>
+                            <page string="Doctors">
+<field name="employee_ids" domain="[('employee_type','=','doctor'), ('department_id','=', active_id)]" context="{'default_employee_type':'doctor'}">
+                                    <tree editable="bottom">
+                                        <field name="name"/>
+                                        <field name="job_title"/>
+                                        <field name="employee_type" readonly="1"/>
+                                        <field name="hire_date"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <page string="Other Employees">
+                                <field name="employee_ids" domain="[('employee_type','!=','doctor')]">
+                                    <tree editable="bottom">
+                                        <field name="name"/>
+                                        <field name="employee_type"/>
+                                        <field name="job_title"/>
+                                        <field name="hire_date"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- === Search View === -->
+        <record id="hospital_department_view_search" model="ir.ui.view">
+            <field name="name">hospital_department_view_search</field>
+            <field name="model">hospital_department</field>
+            <field name="arch" type="xml">
+                <search string="Search Department">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="type"/>
+                    <field name="manager_id"/>
+                    <field name="doctor_count"/>
+                    <field name="mod_name"/>
+                    <field name="active"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- === Pivot View === -->
+        <record id="hospital_department_view_pivot" model="ir.ui.view">
+            <field name="name">hospital_department_view_pivot</field>
+            <field name="model">hospital_department</field>
+            <field name="arch" type="xml">
+                <pivot string="Department Statistics">
+                    <field name="type" type="row"/>
+                    <field name="doctor_count" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- === Action === -->
+        <record id="hospital_department_action" model="ir.actions.act_window">
+            <field name="name">Departments</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">hospital_department</field>
+            <field name="view_mode">tree,form,pivot</field>
+        </record>
+
+        <!-- === Menu Item === -->
+        <menuitem id="hospital_department_menu"
+                  name="Departments"
+                  parent="menu_hospital_hr_root"
+                  action="hospital_department_action"
+                  sequence="100"/>
+    </data>
+</odoo>

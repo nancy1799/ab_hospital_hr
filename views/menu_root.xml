@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Root Menu -->
+        <menuitem id="menu_hospital_hr_root"
+                  name="Hospital HR"
+                  sequence="100"/>
+
+        <!-- Sub Menu: Departments -->
+        <menuitem id="menu_hospital_departments"
+                  name="Departments"
+                  parent="menu_hospital_hr_root"
+                  sequence="110"/>
+
+
+        <!-- Sub Menu: Employees -->
+        <menuitem id="menu_hospital_employees"
+                  name="Employees"
+                  parent="menu_hospital_hr_root"
+                  sequence="130"/>
+
+    </data>
+</odoo>
